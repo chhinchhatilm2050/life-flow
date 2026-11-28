@@ -51,7 +51,7 @@ export default function Home() {
               Free forever. No credit card required.
             </p>
 
-            <ul className="mt-12 grid gap-3 text-left text-sm text-zinc-600 dark:text-zinc-400 sm:grid-cols-3 sm:gap-4">
+            <ul className="mt-12 hidden sm:grid gap-3 text-left text-sm text-zinc-600 dark:text-zinc-400 sm:grid-cols-3 sm:gap-4">
               {highlights.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-start gap-2">
                   <Icon className="mt-0.5 size-4 shrink-0 text-red-600 dark:text-white/50" aria-hidden="true" />
