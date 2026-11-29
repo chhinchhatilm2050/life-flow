@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/auth";
 import { getMyDayCards } from "@/lib/action/myDay";
-import MyDayDashboard from "@/components/myDayDashboard";
+import MyDayDashboard from "@/components/my-day/myDayDashboard";
 import { Spinner } from "@/components/ui/spinner";
 
 async function MyDayContent() {

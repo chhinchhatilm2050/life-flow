@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 import {
   Dialog,
   DialogContent,
@@ -27,9 +27,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
-import { Button } from "./ui/button";
-import CreateBoardDialog from "./createBoardDialog";
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import CreateBoardDialog from "@/components/board/createBoardDialog";
 import { deleteBoard } from "@/lib/action/board";
 import type { BoardType } from "@/lib/models/models.types";
 

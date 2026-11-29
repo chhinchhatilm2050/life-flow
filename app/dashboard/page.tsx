@@ -3,10 +3,10 @@ import { redirect } from "next/navigation";
 import connectDB from "@/lib/db";
 import { Board } from "@/lib/models";
 import { getSession } from "@/lib/auth/auth";
-import { KanbanBoard } from "@/components/KabanBoard";
+import { KanbanBoard } from "@/components/board/KabanBoard";
 import { Spinner } from "@/components/ui/spinner";
-import BoardHeader from "@/components/boardHeader";
-import EmptyBoardState from "@/components/emptyBoardState";
+import BoardHeader from "@/components/board/boardHeader";
+import EmptyBoardState from "@/components/board/emptyBoardState";
 
 interface DashboardPageProps {
   searchParams?: Promise<{

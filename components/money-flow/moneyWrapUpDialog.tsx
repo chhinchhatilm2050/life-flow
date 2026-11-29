@@ -6,7 +6,7 @@ import { Flame } from "lucide-react";
 import { toast } from "sonner";
 import { claimNoSpendDay } from "@/lib/action/money";
 import type { MoneyDashboardData } from "@/lib/moneyFlowTypes";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -14,7 +14,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
+} from "@/components/ui/dialog";
 
 interface MoneyWrapUpDialogProps {
   open: boolean;

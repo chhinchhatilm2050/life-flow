@@ -13,11 +13,11 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
-import { Button } from "./ui/button";
-import { Label } from "./ui/label";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { updateCardDetails } from "@/lib/action/jobApplication";
 import type {
   BoardType,
@@ -26,7 +26,7 @@ import type {
   Subtask,
   TaskEffort,
 } from "@/lib/models/models.types";
-import { ComboboxSelect } from "./ui/combobox";
+import { ComboboxSelect } from "@/components/ui/combobox";
 
 type EffortSelection = TaskEffort | "auto";
 

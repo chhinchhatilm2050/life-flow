@@ -15,7 +15,7 @@ import {
   LayoutGrid,
   Wallet,
 } from "lucide-react";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,17 +23,17 @@ import {
   DropdownMenuTrigger,
   DropdownMenuGroup,
   DropdownMenuItem,
-} from "./ui/dropdown-menu";
-import { Avatar, AvatarFallback } from "./ui/avatar";
-import { SignOutButton } from "./signoutBtn";
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { SignOutButton } from "@/components/layout/signoutBtn";
 import {
   useSession,
   signOut,
   linkSocial,
   listAccounts,
 } from "@/lib/auth/auth.client";
-import { ThemeToggle } from "./themeToggle";
-import BrainDumpDialog from "./brainDumpDialog";
+import { ThemeToggle } from "@/components/layout/themeToggle";
+import BrainDumpDialog from "@/components/layout/brainDumpDialog";
 
 export default function Navbar() {
   const { data: session } = useSession();

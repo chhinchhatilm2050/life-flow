@@ -38,20 +38,20 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "./ui/tooltip";
+} from "@/components/ui/tooltip";
 import {
   Dialog,
   DialogContent,
@@ -59,11 +59,11 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
-import CreateJobApplicationDialog from "./createJobDialog";
-import CreateTaskDialog from "./createTaskDialog";
-import JobApplicationCard from "./jobApplicationCard";
-import AddColumnDialog from "./addColumnDialog";
+} from "@/components/ui/dialog";
+import CreateJobApplicationDialog from "@/components/board/createJobDialog";
+import CreateTaskDialog from "@/components/board/createTaskDialog";
+import JobApplicationCard from "@/components/board/jobApplicationCard";
+import AddColumnDialog from "@/components/board/addColumnDialog";
 import {
   deleteColumn,
   deleteJobApplication,

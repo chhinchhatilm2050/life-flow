@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { logFocusMinutes } from "@/lib/action/myDay";
 import type { EnergyLevel, MyDayCard } from "@/lib/models/models.types";
-import { Button } from "./ui/button";
-import { HeroBackground } from "./heroBackground";
+import { Button } from "@/components/ui/button";
+import { HeroBackground } from "@/components/home/heroBackground";
 
 interface FocusModeProps {
   card: MyDayCard;

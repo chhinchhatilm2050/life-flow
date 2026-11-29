@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth/auth";
 import { Spinner } from "@/components/ui/spinner";
 import { getMoneyDashboard } from "@/lib/action/money";
-import MoneyDashboard from "@/components/moneyDashboard";
+import MoneyDashboard from "@/components/money-flow/moneyDashboard";
 
 async function MoneyContent() {
   const session = await getSession();

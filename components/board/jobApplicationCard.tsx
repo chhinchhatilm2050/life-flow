@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BoardType, Column, JobApplication } from "@/lib/models/models.types";
-import { Card, CardContent } from "./ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   ArrowRight,
   Banknote,
@@ -29,8 +29,8 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -38,13 +38,13 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
+} from "@/components/ui/dialog";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "./ui/tooltip";
-import EditJobApplicationDialog from "./editJobDialog";
+} from "@/components/ui/tooltip";
+import EditJobApplicationDialog from "@/components/board/editJobDialog";
 import {
   deleteJobApplication,
   moveJobApplication,

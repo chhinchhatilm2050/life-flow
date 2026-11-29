@@ -13,17 +13,17 @@ import {
   X,
   HandCoins
 } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { toast } from "sonner";
 import {
   cancelRecurringBill,
   createCutoutChallenge,
 } from "@/lib/action/money";
 import type { MoneyDashboardData } from "@/lib/moneyFlowTypes";
-import { Button } from "./ui/button";
-import FinancialProfileDialog from "./financialProfileDialog";
-import MoneyWrapUpDialog from "./moneyWrapUpDialog";
-import QuickExpenseForm from "./quickExpenseForm";
+import { Button } from "@/components/ui/button";
+import FinancialProfileDialog from "@/components/money-flow/financialProfileDialog";
+import MoneyWrapUpDialog from "@/components/money-flow/moneyWrapUpDialog";
+import QuickExpenseForm from "@/components/money-flow/quickExpenseForm";
 
 const WRAP_UP_HOUR = 18;
 const WRAP_UP_STORAGE_KEY = "money-wrap-up-shown";

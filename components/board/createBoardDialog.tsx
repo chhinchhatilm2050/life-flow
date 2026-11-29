@@ -11,13 +11,13 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "./ui/dialog";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { createBoard } from "@/lib/action/board";
 import type { BoardType, ColumnColor } from "@/lib/models/models.types";
-import { ComboboxSelect } from "./ui/combobox";
+import { ComboboxSelect } from "@/components/ui/combobox";
 
 type BoardTemplate = "job_hunt" | "daily_tasks" | "blank";
 interface ColumnDraft {

@@ -5,7 +5,7 @@ export type TaskEffort = "light" | "moderate" | "heavy";
 export type ColumnColor =
     | "cyan"
     | "violet"
-    | "emerald"
+    | "emerald" 
     | "amber"
     | "rose"
     | "blue"

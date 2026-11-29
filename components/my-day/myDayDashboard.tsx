@@ -12,11 +12,11 @@ import {
 } from "@/lib/action/myDay";
 import { isHeavyTask } from "@/lib/dailyPlanning";
 import type { DailyPlanData, MyDayCard } from "@/lib/models/models.types";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import JobApplicationCard from "./jobApplicationCard";
-import DailyPlanner from "./dailyPlanner";
-import FocusMode from "./focusMode";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import JobApplicationCard from "@/components/board/jobApplicationCard";
+import DailyPlanner from "@/components/my-day/dailyPlanner";
+import FocusMode from "@/components/my-day/focusMode";
 import {
   Dialog,
   DialogContent,
@@ -24,8 +24,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
-import { ComboboxSelect } from "./ui/combobox";
+} from "@/components/ui/dialog";
+import { ComboboxSelect } from "@/components/ui/combobox";
 
 interface MyDayDashboardProps {
   cards: MyDayCard[];

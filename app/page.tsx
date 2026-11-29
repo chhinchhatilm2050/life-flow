@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { ArrowRight, Keyboard, Timer, Wallet } from "lucide-react";
-import WorkflowGuide from "@/components/workflowGuide";
-import { HeroBackground } from "@/components/heroBackground";
-import TaskFlowPreview from "@/components/taskFlowPreview";
+import WorkflowGuide from "@/components/home/workflowGuide";
+import { HeroBackground } from "@/components/home/heroBackground";
+import TaskFlowPreview from "@/components/home/taskFlowPreview";
 
 const highlights = [
   { icon: Keyboard, label: "One-line capture" },

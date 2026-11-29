@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { addColumn } from "@/lib/action/board";
 import type { ColumnColor } from "@/lib/models/models.types";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -12,10 +12,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
-import { Input } from "./ui/input";
-import { Label } from "./ui/label";
-import { ComboboxSelect } from "./ui/combobox";
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { ComboboxSelect } from "@/components/ui/combobox";
 
 const COLORS: Array<{ value: ColumnColor; label: string }> = [
   { value: "cyan", label: "Cyan" },

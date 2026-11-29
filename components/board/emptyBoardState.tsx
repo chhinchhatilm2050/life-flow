@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Kanban, Sparkles } from "lucide-react";
-import { Button } from "./ui/button";
-import CreateBoardDialog from "./createBoardDialog";
+import { Button } from "@/components/ui/button";
+import CreateBoardDialog from "@/components/board/createBoardDialog";
 import { initDefaultBoardAction } from "@/lib/action/board";
 
 export default function EmptyBoardState() {

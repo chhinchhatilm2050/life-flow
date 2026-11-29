@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { DropdownMenuItem } from "./ui/dropdown-menu";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { signOut } from "@/lib/auth/auth.client";
 
 export function SignOutButton() {

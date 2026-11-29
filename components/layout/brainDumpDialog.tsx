@@ -11,9 +11,9 @@ import {
   TRANSACTION_CATEGORIES,
   type TransactionCategory,
 } from "@/lib/moneyFlowTypes";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { ComboboxSelect } from "./ui/combobox";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ComboboxSelect } from "@/components/ui/combobox";
 import {
   Dialog,
   DialogContent,
@@ -21,7 +21,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
+} from "@/components/ui/dialog";
 
 function formatDuration(minutes: number) {
   if (minutes < 60) return `${minutes} minutes`;

@@ -10,9 +10,9 @@ import {
   TRANSACTION_CATEGORIES,
   type TransactionCategory,
 } from "@/lib/moneyFlowTypes";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { ComboboxSelect } from "./ui/combobox";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ComboboxSelect } from "@/components/ui/combobox";
 
 // Everything typed on this page is an expense, so add "spent" when it is
 // missing. Without it the parser skips inputs like "book 15" that have no

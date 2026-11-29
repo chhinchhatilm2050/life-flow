@@ -23,13 +23,13 @@ import type {
   MyDayCard,
   TaskEffort,
 } from "@/lib/models/models.types";
-import { Button } from "./ui/button";
-import { ComboboxSelect } from "./ui/combobox";
+import { Button } from "@/components/ui/button";
+import { ComboboxSelect } from "@/components/ui/combobox";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "./ui/tooltip";
+} from "@/components/ui/tooltip";
 
 interface DailyPlannerProps {
   cards: MyDayCard[];
