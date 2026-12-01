@@ -36,6 +36,12 @@ const priorityStyles = {
   low: "text-muted-foreground",
 } as const;
 
+const effortStyles = {
+  heavy: "text-amber-600 dark:text-amber-300",
+  moderate: "text-blue-600 dark:text-blue-300",
+  light: "text-emerald-600 dark:text-emerald-300",
+} as const;
+
 function formatDuration(minutes: number) {
   const hours = Math.floor(minutes / 60);
   const remainder = minutes % 60;
@@ -227,7 +233,9 @@ export default function MyDayTaskRow({ card, onStartFocus }: MyDayTaskRowProps) 
               </span>
             )}
             {effort && (
-              <span className="capitalize">{effort}</span>
+              <span className={`capitalize ${effortStyles[effort]}`}>
+                {effort}
+              </span>
             )}
           </div>
         </div>
