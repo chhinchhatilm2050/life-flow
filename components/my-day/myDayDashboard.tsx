@@ -14,7 +14,7 @@ import { isHeavyTask } from "@/lib/dailyPlanning";
 import type { DailyPlanData, MyDayCard } from "@/lib/models/models.types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import JobApplicationCard from "@/components/board/jobApplicationCard";
+import MyDayTaskRow from "@/components/my-day/myDayTaskRow";
 import DailyPlanner from "@/components/my-day/dailyPlanner";
 import FocusMode from "@/components/my-day/focusMode";
 import {
@@ -31,6 +31,13 @@ interface MyDayDashboardProps {
   cards: MyDayCard[];
   plan: DailyPlanData;
   taskBoards: Array<{ id: string; name: string }>;
+}
+
+function formatMinutes(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  if (!hours) return `${remainder}m`;
+  return remainder ? `${hours}h ${remainder}m` : `${hours}h`;
 }
 
 interface WrapUpSummary {
@@ -76,6 +83,20 @@ export default function MyDayDashboard({
       : [];
   const visibleCards = cards.filter(
     (card) => !hiddenHeavyCards.some((hidden) => hidden._id === card._id),
+  );
+  const priorityRank = { high: 0, medium: 1, low: 2 } as const;
+  const sortedCards = [...visibleCards].sort(
+    (a, b) =>
+      (a.priority ? priorityRank[a.priority] : 3) -
+      (b.priority ? priorityRank[b.priority] : 3),
+  );
+  const totalEstimateMinutes = visibleCards.reduce(
+    (sum, card) =>
+      sum +
+      (card.boardType === "job_tracker"
+        ? 0
+        : (card.estimatedDurationMinutes ?? 30)),
+    0,
   );
   const activeBoardId = taskBoards.some(
     (board) => board.id === selectedBoardId,
@@ -350,36 +371,33 @@ export default function MyDayDashboard({
         </section>
       )}
 
-      <div className="mb-4">
-        <h2 className="text-base font-semibold">Tasks for today</h2>
-        <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          Pinned tasks and items due today or overdue appear here, with the
-          board they came from. Add an estimate, priority, or effort level to
-          help Auto-Plan fit them into your available time and energy.
-        </p>
-      </div>
-
       {visibleCards.length > 0 ? (
         <section
           aria-label="Today's tasks"
-          className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+          className="overflow-hidden rounded-2xl border bg-card shadow-sm"
         >
-          {visibleCards.map((card) => (
-            <div key={card._id} className="min-w-0">
-              <p className="mb-2 truncate text-xs text-muted-foreground">
-                <span className="font-medium text-foreground/80">
-                  {card.boardName}
-                </span>{" "}
-                · {card.columnName}
-              </p>
-              <JobApplicationCard
-                job={card}
-                columns={[]}
-                boardType={card.boardType}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
+            <div className="flex items-center gap-2">
+              <h2 className="text-sm font-semibold">Tasks for today</h2>
+              <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                {visibleCards.length}
+              </span>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {formatMinutes(totalEstimateMinutes)} planned
+              {hiddenHeavyCards.length > 0 &&
+                ` · ${hiddenHeavyCards.length} heavy hidden for low energy`}
+            </p>
+          </div>
+          <ul className="divide-y divide-border/60">
+            {sortedCards.map((card) => (
+              <MyDayTaskRow
+                key={card._id}
+                card={card}
                 onStartFocus={() => setFocusCard(card)}
               />
-            </div>
-          ))}
+            ))}
+          </ul>
         </section>
       ) : hiddenHeavyCards.length === 0 ? (
         <div className="rounded-xl border border-dashed p-10 text-center">
