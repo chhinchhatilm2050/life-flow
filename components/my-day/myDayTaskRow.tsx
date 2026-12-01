@@ -6,6 +6,7 @@ import {
   CalendarDays,
   Check,
   Clock3,
+  Flag,
   ListChecks,
   Pencil,
   Play,
@@ -30,15 +31,9 @@ interface MyDayTaskRowProps {
 }
 
 const priorityStyles = {
-  high: "bg-rose-500",
-  medium: "bg-amber-400",
-  low: "bg-sky-400",
-} as const;
-
-const effortStyles = {
-  heavy: "text-amber-600 dark:text-amber-300",
-  moderate: "text-blue-600 dark:text-blue-300",
-  light: "text-emerald-600 dark:text-emerald-300",
+  high: "font-medium text-foreground/80",
+  medium: "text-muted-foreground",
+  low: "text-muted-foreground",
 } as const;
 
 function formatDuration(minutes: number) {
@@ -154,17 +149,10 @@ export default function MyDayTaskRow({ card, onStartFocus }: MyDayTaskRowProps) 
     <>
       <li
         onClick={() => setIsEditOpen(true)}
-        className={`group relative flex cursor-pointer items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/40 ${
+        className={`group flex cursor-pointer items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/40 ${
           isBusy ? "pointer-events-none opacity-60" : ""
         }`}
       >
-        {card.priority && (
-          <span
-            aria-hidden
-            className={`absolute inset-y-2 left-0 w-0.5 rounded-full ${priorityStyles[card.priority]}`}
-          />
-        )}
-
         <button
           type="button"
           aria-label={isDone ? "Mark task incomplete" : "Mark task complete"}
@@ -192,6 +180,14 @@ export default function MyDayTaskRow({ card, onStartFocus }: MyDayTaskRowProps) 
               <span className="text-muted-foreground/50"> / </span>
               {card.columnName}
             </span>
+            {card.priority && (
+              <span
+                className={`inline-flex items-center gap-1 capitalize ${priorityStyles[card.priority]}`}
+              >
+                <Flag className="size-3" />
+                {card.priority}
+              </span>
+            )}
             {due && (
               <span
                 className={`inline-flex items-center gap-1 ${
@@ -231,18 +227,10 @@ export default function MyDayTaskRow({ card, onStartFocus }: MyDayTaskRowProps) 
               </span>
             )}
             {effort && (
-              <span className={`capitalize ${effortStyles[effort]}`}>
-                {effort}
-              </span>
+              <span className="capitalize">{effort}</span>
             )}
           </div>
         </div>
-
-        {card.priority === "high" && (
-          <span className="hidden shrink-0 rounded-md bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-500 sm:inline">
-            High
-          </span>
-        )}
 
         <div
           className="flex shrink-0 items-center gap-0.5 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100"
