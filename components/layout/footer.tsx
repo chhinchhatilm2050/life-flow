@@ -1,5 +1,45 @@
 import Link from "next/link";
-import { Briefcase, CheckCircle2, GraphStar, TrendingUp, Wallet } from "lucide-react";
+import {
+  Briefcase,
+  CheckCircle2,
+  GraphStar,
+  TrendingUp,
+  Wallet,
+  type LucideIcon,
+} from "lucide-react";
+
+type Feature = {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+};
+
+const features: Feature[] = [
+  {
+    icon: Briefcase,
+    title: "Plan any workflow",
+    description:
+      "Create boards for job searches, daily tasks, projects, and habits, with columns that fit your process.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Focus on today",
+    description:
+      "Pin cards from any board or collect what's due and overdue, then get a schedule that fits your time and energy.",
+  },
+  {
+    icon: CheckCircle2,
+    title: "Keep moving",
+    description:
+      "Set due dates and priorities, break work into subtasks, and finish with focus sessions and a daily wrap-up.",
+  },
+  {
+    icon: Wallet,
+    title: "Know what you can spend",
+    description:
+      "Log expenses in one line, let recurring bills log themselves, and check your daily Safe-to-Spend.",
+  },
+];
 
 export default async function Footer() {
   "use cache";
@@ -9,77 +49,44 @@ export default async function Footer() {
     <footer className="mt-auto border-t border-border/70 bg-slate-50/70 transition-colors dark:bg-zinc-950">
       <div className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
         <section aria-labelledby="footer-features-title">
-          <div className="mb-8 max-w-2xl">
-            <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              <span className="h-px w-6 bg-primary" />
-              Make room for what matters
+          <div className="mb-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+            <div>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-zinc-500">
+                Make room for what matters
+              </p>
+              <h2
+                id="footer-features-title"
+                className="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-100 sm:text-3xl"
+              >
+                Everything you manage, in one place.
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              Boards, daily tasks, habits, and spending work together, so you
+              always know what to do next.
             </p>
-            <h2
-              id="footer-features-title"
-              className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-            >
-              Your boards, tasks, habits, and spending in one place.
-            </h2>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <article className="group flex flex-col justify-center items-center relative h-full overflow-hidden rounded-2xl border border-border/70 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-md dark:bg-zinc-900 dark:hover:border-zinc-600 sm:p-7">
-              <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
-                <Briefcase className="size-5" aria-hidden="true" />
-              </div>
-              <h3 className="mb-2 text-lg font-semibold tracking-tight text-foreground">
-                Plan any workflow
-              </h3>
-              <p className="text-sm text-center leading-6 text-muted-foreground">
-                Create boards for job searches, daily tasks, projects, and
-                habits, with columns that fit your process.
-              </p>
-              <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 dark:via-zinc-400/40" />
-            </article>
-
-            <article className="group flex flex-col justify-center items-center relative h-full overflow-hidden rounded-2xl border border-border/70 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-md dark:bg-zinc-900 dark:hover:border-zinc-600 sm:p-7">
-              <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
-                <TrendingUp className="size-5" aria-hidden="true" />
-              </div>
-              <h3 className="mb-2 text-lg font-semibold tracking-tight text-foreground">
-                Focus on today
-              </h3>
-              <p className="text-sm text-center leading-6 text-muted-foreground">
-                Pin cards from any board or collect tasks due today and
-                overdue in My Day, then build a schedule that fits your time
-                and energy.
-              </p>
-              <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 dark:via-zinc-400/40" />
-            </article>
-
-            <article className="group flex flex-col justify-center items-center relative h-full overflow-hidden rounded-2xl border border-border/70 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-md dark:bg-zinc-900 dark:hover:border-zinc-600 sm:p-7">
-              <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
-                <CheckCircle2 className="size-5" aria-hidden="true" />
-              </div>
-              <h3 className="mb-2 text-lg font-semibold tracking-tight text-foreground">
-                Keep moving
-              </h3>
-              <p className="text-sm text-center leading-6 text-muted-foreground">
-                Set due dates and priorities, break work into subtasks, and
-                use focus sessions and daily wrap-up to keep moving.
-              </p>
-              <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 dark:via-zinc-400/40" />
-            </article>
-
-            <article className="group flex flex-col justify-center items-center relative h-full overflow-hidden rounded-2xl border border-border/70 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-md dark:bg-zinc-900 dark:hover:border-zinc-600 sm:p-7">
-              <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100">
-                <Wallet className="size-5" aria-hidden="true" />
-              </div>
-              <h3 className="mb-2 text-lg font-semibold tracking-tight text-foreground">
-                Know what you can spend
-              </h3>
-              <p className="text-sm text-center leading-6 text-muted-foreground">
-                Log expenses in one line, let recurring bills log themselves,
-                and check your daily Safe-to-Spend in Money Flow.
-              </p>
-              <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-500/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 dark:via-zinc-400/40" />
-            </article>
-          </div>
+          <ul className="grid grid-cols-1 lg:grid-cols-4">
+            {features.map(({ icon: Icon, title, description }) => (
+              <li
+                key={title}
+                className="group border-t border-zinc-200 py-6 first:border-t-0 first:pt-0 dark:border-zinc-800 lg:border-t-0 lg:border-l lg:px-8 lg:py-0 lg:first:border-l-0 lg:first:pl-0 lg:last:pr-0"
+              >
+                <Icon
+                  className="mb-4 size-5 text-zinc-500 transition-colors duration-200 group-hover:text-zinc-950 dark:group-hover:text-white"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+                <h3 className="mb-2 text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
+                  {title}
+                </h3>
+                <p className="max-w-xs text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+                  {description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-6 border-t border-border/70 pt-7 text-sm sm:flex-row">
@@ -140,4 +147,3 @@ export default async function Footer() {
     </footer>
   );
 }
-
