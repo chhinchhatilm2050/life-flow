@@ -29,7 +29,7 @@ export function ThemeToggle() {
         }
       >
         {isDark ? (
-          <Sun className="size-4 text-amber-400 transition-transform duration-200 rotate-0 scale-100" />
+          <Sun className="size-4 text-red-400 transition-transform duration-200 rotate-0 scale-100" />
         ) : (
           <Moon className="size-4 text-gray-700 transition-transform duration-200 rotate-0 scale-100" />
         )}

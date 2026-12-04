@@ -219,7 +219,7 @@ export default function AboutPage() {
   return (
     <div className="bg-white transition-colors dark:bg-zinc-950">
       <section className="overflow-hidden  border-zinc-200 bg-zinc-50/80 dark:border-zinc-900 dark:bg-zinc-950">
-        <div className="relative z-10 mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 sm:py-24">
+        <div className="relative z-10 mx-auto max-w-3xl px-4 py-15 text-center sm:px-6 sm:py-10">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">
             About Life Flow
           </p>
@@ -237,7 +237,7 @@ export default function AboutPage() {
 
       <section
         aria-labelledby="features-heading"
-        className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24"
+        className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-10"
       >
         <div className="mx-auto max-w-2xl text-center">
           <h2
@@ -261,7 +261,7 @@ export default function AboutPage() {
                 aria-hidden="true"
                 className="flex h-44 items-center border-b border-zinc-200 bg-zinc-50 px-5 dark:border-zinc-800 dark:bg-zinc-900/70"
               >
-                {preview}
+                { preview}
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
