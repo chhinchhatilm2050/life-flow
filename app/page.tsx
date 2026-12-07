@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <div className="bg-white transition-colors dark:bg-zinc-950">
       <section className="relative isolate overflow-hidden border-b border-zinc-200 bg-zinc-50/80 dark:border-zinc-900 dark:bg-zinc-950">
-        <HeroBackground />
+        <HeroBackground /> 
 
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10 [&>*]:min-w-0">
           <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">

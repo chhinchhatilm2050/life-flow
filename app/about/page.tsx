@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonVariants } from "@/components/ui/button";
@@ -21,6 +22,8 @@ type Feature = {
   title: string;
   description: string;
   span: string;
+  illustrationSrc: string;
+  illustrationAlt: string;
   preview: ReactNode;
 };
 
@@ -40,6 +43,8 @@ const features: Feature[] = [
     description:
       "Organize job searches, projects, daily tasks, and habits with ready-made templates or your own columns.",
     span: "lg:col-span-4",
+    illustrationSrc: "/illustrations/task-list.svg",
+    illustrationAlt: "Person organizing tasks on a list",
     preview: (
       <div className="grid w-full grid-cols-3 gap-2 text-[11px]">
         {[
@@ -76,6 +81,8 @@ const features: Feature[] = [
     description:
       "Due dates, priorities, subtasks, time estimates, and job details in one card. Pin any card to My Day.",
     span: "lg:col-span-2",
+    illustrationSrc: "/illustrations/to-do-list.svg",
+    illustrationAlt: "Person checking items on a to-do list",
     preview: (
       <div className="w-full rounded-lg bg-white p-3 text-xs shadow-sm dark:bg-zinc-950">
         <p className="font-medium text-zinc-900 dark:text-zinc-100">
@@ -103,6 +110,8 @@ const features: Feature[] = [
     description:
       "Press Ctrl+K or Cmd+K and type a task the way you'd say it. The date, priority, and duration fill themselves in.",
     span: "lg:col-span-3",
+    illustrationSrc: "/illustrations/add-tasks.svg",
+    illustrationAlt: "Person adding tasks to a list",
     preview: (
       <div className="w-full space-y-3">
         <div className="flex items-center rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-xs dark:border-zinc-700 dark:bg-zinc-950">
@@ -129,6 +138,8 @@ const features: Feature[] = [
     description:
       "Pomodoro sessions log the real time you spend on each task. At wrap-up, move unfinished work to tomorrow.",
     span: "lg:col-span-3",
+    illustrationSrc: "/illustrations/todo-app.svg",
+    illustrationAlt: "Task checklist displayed on a phone",
     preview: (
       <div className="w-full rounded-lg bg-zinc-950 px-4 py-4 text-center text-zinc-100 dark:bg-black">
         <p className="text-[10px] uppercase tracking-[0.2em] text-zinc-500">
@@ -148,6 +159,8 @@ const features: Feature[] = [
     description:
       "Your income, fixed bills, and savings goal become one Safe-to-Spend amount for today. Recurring bills log themselves.",
     span: "lg:col-span-3",
+    illustrationSrc: "/illustrations/add-a-note.svg",
+    illustrationAlt: "Person adding a note",
     preview: (
       <div className="flex w-full items-end justify-between rounded-lg bg-white p-4 shadow-sm dark:bg-zinc-950">
         <div>
@@ -169,6 +182,8 @@ const features: Feature[] = [
     description:
       "Get warned 3 days before a bill renews, cap the categories that grew most, and build a no-spend streak.",
     span: "lg:col-span-3",
+    illustrationSrc: "/illustrations/to-do-list.svg",
+    illustrationAlt: "Person checking off a completed task",
     preview: (
       <div className="w-full space-y-2 text-xs">
         <div className="flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-zinc-800 dark:text-zinc-200">
@@ -218,20 +233,34 @@ const steps = [
 export default function AboutPage() {
   return (
     <div className="bg-white transition-colors dark:bg-zinc-950">
-      <section className="overflow-hidden  border-zinc-200 bg-zinc-50/80 dark:border-zinc-900 dark:bg-zinc-950">
-        <div className="relative z-10 mx-auto max-w-3xl px-4 py-15 text-center sm:px-6 sm:py-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">
-            About Life Flow
-          </p>
-          <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-zinc-950 dark:text-white sm:text-5xl lg:text-6xl">
-            Make space for{" "}
-            <span className="text-red-600 dark:text-white/50">what matters.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-            One workspace for your tasks, projects, job search, and daily
-            spending. Capture things quickly, plan a realistic day, and focus on
-            one next step at a time.
-          </p>
+      <section className="overflow-hidden border-zinc-200 bg-zinc-50/80 dark:border-zinc-900 dark:bg-zinc-950">
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-6 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:py-14">
+          <div className="max-w-3xl text-center lg:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">
+              About Life Flow
+            </p>
+            <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-zinc-950 dark:text-white sm:text-5xl lg:text-6xl">
+              Make space for{" "}
+              <span className="text-red-600 dark:text-white/50">what matters.</span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400 lg:mx-0">
+              One workspace for your tasks, projects, job search, and daily
+              spending. Capture things quickly, plan a realistic day, and focus on
+              one next step at a time.
+            </p>
+          </div>
+
+          <div className="relative mx-auto h-64 w-full max-w-md sm:h-72 lg:h-80 lg:max-w-xl">
+            <div className="absolute inset-8 rounded-full bg-red-500/10 blur-3xl" />
+            <Image
+              src="/illustrations/add-tasks.svg"
+              alt="A person planning tasks at a laptop"
+              fill
+              sizes="(min-width: 1024px) 576px, 90vw"
+              className="object-contain"
+              priority
+            />
+          </div>
         </div>
       </section>
 
@@ -252,16 +281,25 @@ export default function AboutPage() {
         </div>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-          {features.map(({ icon: Icon, module, title, description, span, preview }) => (
+          {features.map(({ icon: Icon, module, title, description, span, illustrationSrc, illustrationAlt, preview }) => (
             <article
               key={title}
               className={`flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/40 dark:hover:border-zinc-700 ${span}`}
             >
               <div
                 aria-hidden="true"
-                className="flex h-44 items-center border-b border-zinc-200 bg-zinc-50 px-5 dark:border-zinc-800 dark:bg-zinc-900/70"
+                className="flex h-44 items-center gap-3 border-b border-zinc-200 bg-gradient-to-br from-red-50/70 via-zinc-50 to-white px-5 dark:border-zinc-800 dark:from-red-950/20 dark:via-zinc-900/80 dark:to-zinc-900/40"
               >
-                { preview}
+                <div className="min-w-0 flex-1">{preview}</div>
+                <div className="relative h-32 w-24 shrink-0 sm:w-28">
+                  <Image
+                    src={illustrationSrc}
+                    alt={illustrationAlt}
+                    fill
+                    sizes="(min-width: 1024px) 140px, 112px"
+                    className="object-contain drop-shadow-sm"
+                  />
+                </div>
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <p className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
