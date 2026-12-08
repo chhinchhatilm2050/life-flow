@@ -22,6 +22,7 @@ export const auth = betterAuth({
   },
   emailAndPassword: {
     enabled: true,
+    autoSignIn: false,
   },
   socialProviders:
     googleClientId && googleClientSecret

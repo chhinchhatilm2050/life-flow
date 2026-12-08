@@ -272,7 +272,8 @@ export default function JobApplicationCard({
               )}
 
               {(dueDate ||
-                (job.subtasks?.length ?? 0) > 0 ||
+                (boardType !== "job_tracker" &&
+                  (job.subtasks?.length ?? 0) > 0) ||
                 job.priority ||
                 job.repeatDaily ||
                 hasEstimate ||
@@ -284,13 +285,14 @@ export default function JobApplicationCard({
                       {dueDate.toLocaleDateString(undefined, { timeZone: "UTC" })}
                     </span>
                   )}
-                  {(job.subtasks?.length ?? 0) > 0 && (
+                  {boardType !== "job_tracker" &&
+                    (job.subtasks?.length ?? 0) > 0 && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-muted px-2.5 py-1 text-[11px] text-muted-foreground">
                       <ListChecks className="size-3" />
                       {job.subtasks?.filter((subtask) => subtask.isCompleted).length}/
                       {job.subtasks?.length}
                     </span>
-                  )}
+                    )}
                   {job.priority && (
                     <span className="rounded-full bg-muted px-2.5 py-1 text-[11px] capitalize text-muted-foreground">
                       {job.priority}

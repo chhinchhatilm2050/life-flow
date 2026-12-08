@@ -40,7 +40,7 @@ export default function SignUp() {
       if (restul.error) {
         setError(restul.error.message ?? "Failed to sign up");
       } else {
-        router.push("/dashboard")
+        router.push("/sign-in");
       }
     } catch (err) {
       setError("An unexpected error ocurred");

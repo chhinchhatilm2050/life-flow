@@ -180,7 +180,7 @@ export default function BoardHeader({
             open={createDialogOpen}
             onOpenChange={setCreateDialogOpen}
             trigger={
-              <Button size="sm" className="gap-2">
+              <Button size="sm" className="gap-2 cursor-pointer">
                 <Plus className="size-4" />
                 New Board
               </Button>
@@ -194,7 +194,7 @@ export default function BoardHeader({
               setDeleteError(null);
               setDeleteDialogOpen(true);
             }}
-            className="gap-2 border-destructive/20 text-destructive hover:bg-destructive/10 hover:text-destructive"
+            className="gap-2 cursor-pointer border-destructive/20 text-destructive hover:bg-destructive/10 hover:text-destructive"
             title="Delete this board permanently from database"
           >
             <Trash2 className="size-4" />

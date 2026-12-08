@@ -271,27 +271,6 @@ export async function updateCardDetails(cardId: string, data: CardDetailsInput) 
   ) {
     return { error: "Due date is invalid" };
   }
-  if (
-    data.subtasks !== undefined &&
-    !Array.isArray(data.subtasks)
-  ) {
-    return { error: "Subtasks are invalid" };
-  }
-  if (
-    data.subtasks &&
-    (data.subtasks.length > 50 ||
-      data.subtasks.some(
-        (subtask) =>
-          !subtask ||
-          typeof subtask.title !== "string" ||
-          !subtask.title.trim() ||
-          subtask.title.length > 200 ||
-          !subtask.id,
-      ))
-  ) {
-    return { error: "Subtasks must have a title and be limited to 50" };
-  }
-
   const dueDate = data.dueDate
     ? new Date(`${data.dueDate}T00:00:00.000Z`)
     : null;
@@ -327,7 +306,25 @@ export async function updateCardDetails(cardId: string, data: CardDetailsInput) 
   if (data.tags !== undefined) update.tags = data.tags;
   if (data.description !== undefined) update.description = data.description.trim();
   if (data.priority !== undefined) update.priority = data.priority;
-  if (data.subtasks !== undefined) update.subtasks = data.subtasks;
+  if ((board.boardType ?? "job_tracker") === "job_tracker") {
+    unset.subtasks = 1;
+  } else if (data.subtasks !== undefined) {
+    if (
+      !Array.isArray(data.subtasks) ||
+      data.subtasks.length > 50 ||
+      data.subtasks.some(
+        (subtask) =>
+          !subtask ||
+          typeof subtask.title !== "string" ||
+          !subtask.title.trim() ||
+          subtask.title.length > 200 ||
+          !subtask.id,
+      )
+    ) {
+      return { error: "Subtasks must have a title and be limited to 50" };
+    }
+    update.subtasks = data.subtasks;
+  }
   if (data.repeatDaily !== undefined) update.repeatDaily = data.repeatDaily;
   if (
     (board.boardType ?? "job_tracker") !== "job_tracker" &&

@@ -82,6 +82,7 @@ export default function CreateBoardDialog({
   onOpenChange: setControlledOpen,
   trigger,
 }: CreateBoardDialogProps) {
+
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const isControlled = controlledOpen !== undefined;
   const open = isControlled ? controlledOpen : uncontrolledOpen;

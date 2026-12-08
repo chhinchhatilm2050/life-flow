@@ -90,6 +90,7 @@ export default function EditJobApplicationDialog({
   }
 
   function addSubtask() {
+    if (isJobBoard) return;
     const subtaskTitle = newSubtask.trim();
     if (!subtaskTitle || subtasks.length >= 50) return;
     setSubtasks((current) => [
@@ -133,7 +134,7 @@ export default function EditJobApplicationDialog({
         }),
         isMyDay,
         repeatDaily,
-        subtasks,
+        ...(!isJobBoard && { subtasks }),
       });
 
       if (result.error) {
@@ -155,7 +156,9 @@ export default function EditJobApplicationDialog({
         <DialogHeader>
           <DialogTitle>Card details</DialogTitle>
           <DialogDescription>
-            Update this card, its due date, priority, and subtasks.
+            {isJobBoard
+              ? "Update this job application, its due date, and priority."
+              : "Update this task, its due date, priority, and subtasks."}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -312,8 +315,10 @@ export default function EditJobApplicationDialog({
               )}
             </label>
           </div>
+        
 
-          <div className="space-y-2">
+          {!isJobBoard && (
+            <div className="space-y-2">
             <Label>Subtasks</Label>
             <div className="space-y-2">
               {subtasks.map((subtask) => (
@@ -378,7 +383,7 @@ export default function EditJobApplicationDialog({
               </Button>
             </div>
           </div>
-
+        )}
           <div className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor={`card-description-${job._id}`}>Description</Label>

@@ -195,7 +195,7 @@ export default function CreateTaskDialog({
             <input
               type="checkbox"
               checked={repeatDaily}
-              onChange={(event) => setRepeatDaily(event.target.checked)}
+              onChange={(event) => setRepeatDaily(event.target.checked)} 
             />
             Repeat daily
           </label>

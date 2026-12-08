@@ -21,7 +21,7 @@ export default function EmptyBoardState() {
   }
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center justify-center rounded-3xl border border-border/80 bg-card px-6 py-14 text-center shadow-sm sm:px-10">
+    <div className="mx-auto mt-30  flex max-w-2xl flex-col items-center justify-center rounded-3xl border border-border/80 bg-card px-6 py-14 text-center shadow-sm sm:px-10">
       <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary">
         <Kanban className="size-8" />
       </div>
